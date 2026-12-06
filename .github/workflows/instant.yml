@@ -1,0 +1,42 @@
+name: Instant du jour
+
+on:
+  schedule:
+    - cron: '*/15 7-21 * * *'   # toutes les 15 min, journée française (heure UTC)
+    - cron: '17 3 1 * *'        # le 1er du mois : garde le robot actif
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Envoyer une notification de test maintenant'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  notify:
+    if: github.event.schedule != '17 3 1 * *'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+
+      - run: node notify.mjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          TEST: ${{ github.event.inputs.test }}
+
+  keepalive:
+    if: github.event.schedule == '17 3 1 * *'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "instant-bot"
+          git config user.email "instant-bot@users.noreply.github.com"
+          git commit --allow-empty -m "Garde le robot actif"
+          git push
