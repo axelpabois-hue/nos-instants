@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nos instants</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#e8432e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Instants">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#1a1714,#f3efe9);--mute:light-dark(#6d655e,#a99f95);--red:#e8432e;--card:light-dark(#f6f2ee,#1f1c19);--line:light-dark(#e6dfd8,#2e2a26)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,.big{font-family:Unbounded,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+button,input{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:999px;border:0;padding:0 18px;font-weight:600}
+button:disabled{opacity:.6}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* bandeau */
+.top{background:var(--red);color:#fff;padding:calc(env(safe-area-inset-top) + 22px) 0 28px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top h1{font-size:15px;font-weight:600;opacity:.92}
+.out{background:none;color:#fff;opacity:.85;font-weight:500;font-size:14px;min-height:36px;padding:0 4px;text-decoration:underline}
+.big{font-size:clamp(40px,12vw,64px);margin:14px 0 6px;font-variant-numeric:tabular-nums}
+.sub{font-size:17px;margin:0;opacity:.95}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.shoot{background:#fff;color:var(--red);font-size:17px;padding:0 24px;min-height:52px}
+.pill{background:rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.live .big{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+
+/* connexion */
+.login{max-width:420px;margin:0 auto;padding:28px 16px;display:flex;flex-direction:column;gap:12px}
+.login h2{font-size:24px}
+.login input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+.go{background:var(--red);color:#fff}
+.ghost{background:none;color:var(--ink);text-decoration:underline;font-weight:500}
+.err{color:var(--red);margin:0;font-size:15px}
+
+/* encarts */
+.note{margin:16px 0 0;padding:14px;border-radius:14px;background:var(--card);font-size:15px}
+.note p{margin:0 0 10px}.note p:last-child{margin:0}
+.note.soft{color:var(--mute);font-size:14px}
+
+/* fil */
+.day{padding:26px 0 8px;border-bottom:1px solid var(--line)}
+.day>header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.day h2{font-size:22px}
+.day header span{color:var(--mute);font-size:14px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.post{background:var(--card);border-radius:18px;padding:8px 8px 12px;display:flex;flex-direction:column;gap:8px}
+.ph{aspect-ratio:3/4;border-radius:12px;background:var(--line);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.lock{display:grid;place-items:center;text-align:center;padding:14px;font-size:14px;color:var(--mute);background:repeating-linear-gradient(135deg,var(--line) 0 10px,var(--card) 10px 20px)}
+.who{display:flex;justify-content:space-between;gap:6px;align-items:baseline;padding:0 4px;font-size:14px}
+.who small{color:var(--mute);font-size:13px;white-space:nowrap}
+.cap{padding:0 4px;font-size:15px;margin:0;overflow-wrap:anywhere}
+.tag{align-self:flex-start;margin:0 4px;font-size:13px;border-radius:999px;padding:2px 10px;background:var(--bg);color:var(--mute)}
+.tag.on{background:var(--red);color:#fff}
+.reacts{display:flex;flex-wrap:wrap;gap:4px;padding:0 2px}
+.reacts button{min-height:36px;min-width:44px;padding:0 8px;background:var(--bg);color:var(--ink);font-weight:500;font-size:15px}
+.reacts button.mine{outline:2px solid var(--red)}
+.coms{display:flex;flex-direction:column;gap:4px;padding:0 4px;font-size:14px}
+.coms p{margin:0;overflow-wrap:anywhere}
+.cf{display:flex;gap:6px;padding:0 2px}
+.cf input{flex:1;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+.cf button{min-height:40px;padding:0 12px;background:var(--ink);color:var(--bg);font-size:14px}
+.slot{aspect-ratio:3/4;border:2px dashed var(--red);border-radius:18px;background:transparent;color:var(--red);font-family:Unbounded,sans-serif;font-size:16px;padding:16px}
+.del{background:none;color:var(--mute);font-size:13px;font-weight:500;min-height:32px;padding:0 4px;align-self:flex-start;text-decoration:underline}
+@media(max-width:420px){.grid{gap:8px}.post{padding:6px 6px 10px}.reacts button{min-width:38px;padding:0 6px}}
+
+/* feuille d'envoi */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:end center;z-index:9}
+.sheet>div{background:var(--bg);width:min(520px,100%);border-radius:22px 22px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-height:92vh;overflow:auto}
+.sheet img{width:100%;max-height:52vh;object-fit:contain;border-radius:14px;background:var(--card)}
+.sheet input{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+.acts{display:flex;gap:8px}.acts button{flex:1}
+.no{background:var(--card);color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <div class="bar"><h1>Nos instants</h1><button class="out" id="logout" hidden>Déconnexion</button></div>
+    <p class="big" id="when">…</p>
+    <p class="sub" id="countdown">Chargement…</p>
+    <div class="row">
+      <button class="shoot" id="shoot" hidden>Prendre ma photo</button>
+      <span class="pill" id="streak" hidden></span>
+    </div>
+  </div>
+</header>
+
+<section class="login" id="login" hidden>
+  <h2 id="lTitle">Connexion</h2>
+  <form id="lForm" style="display:flex;flex-direction:column;gap:12px">
+    <input id="lName" placeholder="Ton prénom" autocomplete="given-name" maxlength="30" hidden>
+    <input id="lMail" type="email" placeholder="E-mail" autocomplete="email" required>
+    <input id="lPass" type="password" placeholder="Mot de passe (6 caractères minimum)" autocomplete="current-password" required minlength="6">
+    <button class="go" id="lGo">Me connecter</button>
+  </form>
+  <p class="err" id="lErr"></p>
+  <button class="ghost" id="lSwitch">Première fois ? Créer mon compte</button>
+</section>
+
+<main class="wrap" id="main" hidden>
+  <div class="note" id="notif" hidden></div>
+  <p class="note" id="msg" hidden></p>
+  <div id="feed"></div>
+  <p class="note soft">Chaque jour, une notification tombe à un moment surprise entre 9h et 21h30, en même temps pour vous deux. Tu as 3 minutes pour être « pile à l'heure ». Tant que tu n'as pas posté ta photo, celle de l'autre reste cachée.</p>
+  <div style="height:max(40px,env(safe-area-inset-bottom))"></div>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div>
+    <h2 style="font-size:20px">Ta photo du jour</h2>
+    <img id="prev" alt="Aperçu de ta photo">
+    <input id="capIn" maxlength="140" placeholder="Ce que tu fais (facultatif)">
+    <p id="sheetMsg" style="margin:0;color:var(--mute);font-size:14px"></p>
+    <div class="acts"><button class="no" id="cancel">Annuler</button><button class="go" id="publish">Publier</button></div>
+  </div>
+</div>
+<input type="file" id="file" accept="image/*" capture="environment" hidden>
+
+<script src="config.js"></script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getFirestore,doc,getDoc,setDoc,deleteDoc,addDoc,collection,query,orderBy,limit,onSnapshot} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {getMessaging,getToken,onMessage,isSupported} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js';
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const hmOf=ms=>{const d=new Date(ms);return `${d.getHours()}h${pad(d.getMinutes())}`};
+const dur=m=>m<60?`${m} min`:`${Math.floor(m/60)} h ${pad(m%60)}`;
+const fmtDate=k=>{const [y,m,d]=k.split('-').map(Number);const s=new Date(y,m-1,d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});return s[0].toUpperCase()+s.slice(1)};
+const REACTS=['❤️','😂','🔥','😮','👏'];
+const ON_TIME=3*60*1000;
+const say=(t)=>{const m=$('#msg');m.textContent=t||'';m.hidden=!t};
+
+const cfg=self.FIREBASE_CONFIG;
+if(!cfg||!cfg.apiKey||cfg.apiKey==='COLLE_ICI'){
+  $('#when').textContent='Presque prêt';
+  $('#countdown').textContent="Il manque la configuration Firebase dans le fichier config.js.";
+  throw new Error('config manquante');
+}
+const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+let me=null,posts=[],comments=[],reacts=[],people={},days={},today=dkey(new Date()),unsubs=[],dayUnsub=null;
+const photos=new Map();
+
+/* ---------- connexion ---------- */
+let signup=false;
+$('#lSwitch').onclick=()=>{signup=!signup;$('#lName').hidden=!signup;$('#lTitle').textContent=signup?'Créer mon compte':'Connexion';$('#lGo').textContent=signup?'Créer mon compte':'Me connecter';$('#lSwitch').textContent=signup?"J'ai déjà un compte":'Première fois ? Créer mon compte';$('#lErr').textContent=''};
+const authErr=c=>({'auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/wrong-password':'Mot de passe incorrect.','auth/user-not-found':"Aucun compte avec cet e-mail.",'auth/email-already-in-use':'Ce compte existe déjà : connecte-toi.','auth/weak-password':'Mot de passe trop court (6 caractères minimum).','auth/invalid-email':'Adresse e-mail invalide.','auth/network-request-failed':'Pas de connexion internet.','auth/operation-not-allowed':"La connexion par e-mail n'est pas activée dans Firebase."}[c]||'Erreur : '+c);
+$('#lForm').onsubmit=async e=>{
+  e.preventDefault();const b=$('#lGo');b.disabled=true;$('#lErr').textContent='';
+  const mail=$('#lMail').value.trim().toLowerCase(),pass=$('#lPass').value;
+  try{
+    if(signup){
+      const name=$('#lName').value.trim();
+      if(!name){$('#lErr').textContent='Indique ton prénom.';b.disabled=false;return}
+      const c=await createUserWithEmailAndPassword(auth,mail,pass);
+      await setDoc(doc(db,'users',c.user.uid),{name:name.slice(0,30)});
+    }else await signInWithEmailAndPassword(auth,mail,pass);
+  }catch(err){$('#lErr').textContent=err.code==='permission-denied'?"Cet e-mail n'est pas autorisé dans les règles Firestore.":authErr(err.code)}
+  b.disabled=false;
+};
+$('#logout').onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,u=>{
+  unsubs.forEach(f=>f());unsubs=[];dayUnsub?.();dayUnsub=null;
+  me=u?u.uid:null;
+  $('#login').hidden=!!u;$('#main').hidden=!u;$('#logout').hidden=!u;
+  if(!u){$('#when').textContent='Bonjour';$('#countdown').textContent='Connecte-toi pour voir vos instants.';$('#shoot').hidden=true;$('#streak').hidden=true;return}
+  start();
+});
+
+/* ---------- données ---------- */
+function denied(e){
+  if(e?.code==='permission-denied')say("Accès refusé : ton e-mail n'est pas dans la liste autorisée des règles Firestore.");
+  else say('Connexion aux données impossible pour le moment.');
+}
+function start(){
+  const L=(q,fn)=>unsubs.push(onSnapshot(q,s=>{fn(s);render()},denied));
+  L(query(collection(db,'posts'),orderBy('at','desc'),limit(300)),s=>posts=s.docs.map(d=>({id:d.id,...d.data()})).filter(p=>typeof p.date==='string'&&typeof p.uid==='string'));
+  L(query(collection(db,'comments'),orderBy('at','desc'),limit(1000)),s=>comments=s.docs.map(d=>({id:d.id,...d.data()})));
+  L(collection(db,'reacts'),s=>reacts=s.docs.map(d=>({id:d.id,...d.data()})));
+  L(collection(db,'users'),s=>{people={};s.docs.forEach(d=>people[d.id]=d.data().name)});
+  L(query(collection(db,'days'),orderBy('sentAt','desc'),limit(120)),s=>{days={};s.docs.forEach(d=>days[d.id]=d.data().sentAt)});
+  setupNotifs();
+}
+const nameOf=u=>u===me?'Toi':(people[u]||'Ton binôme');
+
+/* ---------- bandeau ---------- */
+function header(){
+  if(!me)return;
+  const t=dkey(new Date());if(t!==today){today=t;render();return}
+  const sent=days[today],mine=posts.some(p=>p.date===today&&p.uid===me),now=Date.now();
+  let big,sub,live=false;
+  if(mine){big=sent?hmOf(sent):'Posté';sub='Ta photo du jour est postée. Rendez-vous demain !'}
+  else if(!sent){big='Pas encore…';sub="La notif tombe à un moment surprise entre 9h et 21h30."}
+  else{
+    const left=ON_TIME-(now-sent);
+    if(left>0){const s=Math.ceil(left/1000);big=`${Math.floor(s/60)}:${pad(s%60)}`;sub="C'est l'heure ! Montre ce que tu fais, maintenant.";live=true}
+    else{big=hmOf(sent);sub=`L'instant est tombé il y a ${dur(Math.floor((now-sent)/60000))}. Tu peux encore poster.`}
+  }
+  $('#when').textContent=big;$('#countdown').textContent=sub;$('#top').classList.toggle('live',live);
+  $('#shoot').hidden=mine||!sent;
+  $('#streak').hidden=false;$('#streak').textContent=streakText();
+}
+setInterval(header,1000);
+function streakText(){
+  const by={};for(const p of posts)(by[p.date]??=new Set()).add(p.uid);
+  const d=new Date();let n=0;
+  if(!(by[dkey(d)]?.size>=2))d.setDate(d.getDate()-1);
+  while(by[dkey(d)]?.size>=2){n++;d.setDate(d.getDate()-1)}
+  return `Série : ${n} jour${n>1?'s':''} à deux`;
+}
+
+/* ---------- fil ---------- */
+function tagOf(p){
+  const s=days[p.date];if(!s)return['',false];
+  const late=p.at-s;
+  if(late<=ON_TIME)return["pile à l'heure",true];
+  return[`${dur(Math.floor(late/60000))} de retard`,false];
+}
+function postHTML(p,locked){
+  const id=esc(p.id);
+  const ph=locked?`<div class="ph lock">Poste ta photo pour voir celle-ci</div>`:`<div class="ph" data-ph="${id}"></div>`;
+  const rs=reacts.filter(r=>r.post===p.id);
+  const rb=REACTS.map(e=>{const c=rs.filter(r=>r.e===e).length,m=rs.some(r=>r.e===e&&r.uid===me);return `<button data-act="react" data-p="${id}" data-e="${e}" class="${m?'mine':''}" aria-label="Réagir ${e}">${e}${c?' '+c:''}</button>`}).join('');
+  const cs=comments.filter(c=>c.post===p.id).sort((a,b)=>a.at-b.at).map(c=>`<p><b>${esc(nameOf(c.uid))}</b> ${esc(c.text)}</p>`).join('');
+  const [tg,on]=tagOf(p);
+  return `<article class="post">${ph}
+    <div class="who"><b>${esc(nameOf(p.uid))}</b><small>${esc(hmOf(p.at))}</small></div>
+    ${tg?`<span class="tag ${on?'on':''}">${esc(tg)}</span>`:''}
+    ${p.cap?`<p class="cap">${esc(p.cap)}</p>`:''}
+    ${locked?'':`<div class="reacts">${rb}</div>${cs?`<div class="coms">${cs}</div>`:''}
+    <form class="cf" data-p="${id}"><input id="c-${id}" maxlength="300" placeholder="Commenter…" autocomplete="off"><button>Envoyer</button></form>`}
+    ${p.uid===me?`<button class="del" data-act="del" data-p="${id}">Supprimer ma photo</button>`:''}
+  </article>`;
+}
+function render(){
+  if(!me)return;
+  const feed=$('#feed');
+  const by=new Map([[today,[]]]);
+  for(const p of posts){if(!by.has(p.date))by.set(p.date,[]);by.get(p.date).push(p)}
+  const mineToday=by.get(today).some(p=>p.uid===me);
+  const keep={},act=document.activeElement?.id;
+  feed.querySelectorAll('.cf input').forEach(i=>{if(i.value)keep[i.id]=i.value});
+  feed.innerHTML=[...by.keys()].sort().reverse().map(d=>{
+    const list=by.get(d).sort((a,b)=>a.uid===me?-1:b.uid===me?1:a.at-b.at);
+    const isT=d===today;
+    let html=list.map(p=>postHTML(p,isT&&!mineToday&&p.uid!==me)).join('');
+    if(isT&&!mineToday&&days[today])html=`<button class="slot" data-act="snap">Ta photo<br>du jour</button>`+html;
+    if(isT&&!list.length&&!days[today])html=`<p style="color:var(--mute);grid-column:1/-1;margin:0">L'instant d'aujourd'hui n'est pas encore tombé.</p>`;
+    const when=days[d]?`Instant à ${hmOf(days[d])}`:'';
+    return `<section class="day"><header><h2>${isT?"Aujourd'hui":esc(fmtDate(d))}</h2><span>${when}</span></header><div class="grid">${html}</div></section>`;
+  }).join('');
+  for(const [id,v] of Object.entries(keep)){const i=document.getElementById(id);if(i)i.value=v}
+  if(act&&act.startsWith('c-'))document.getElementById(act)?.focus();
+  header();loadPhotos();
+}
+function show(el,src){if(el.firstChild)return;const i=new Image();i.alt='Photo du jour';i.src=src;el.append(i)}
+function loadPhotos(){
+  for(const el of document.querySelectorAll('[data-ph]')){
+    const id=el.dataset.ph,v=photos.get(id);
+    if(typeof v==='string'){show(el,v);continue}
+    if(v)continue;
+    photos.set(id,true);
+    getDoc(doc(db,'photos',id)).then(s=>{const img=s.exists()?s.data().img:'';if(typeof img==='string'&&img.startsWith('data:image/')){photos.set(id,img);document.querySelectorAll(`[data-ph="${CSS.escape(id)}"]`).forEach(e=>show(e,img))}else photos.delete(id)}).catch(()=>photos.delete(id));
+  }
+}
+
+/* ---------- photo ---------- */
+let pending=null;
+const file=$('#file');
+const snap=()=>file.click();
+$('#shoot').onclick=snap;
+file.onchange=async()=>{
+  const f=file.files[0];file.value='';if(!f)return;
+  $('#sheet').hidden=false;$('#sheetMsg').textContent='Préparation…';$('#prev').removeAttribute('src');$('#capIn').value='';
+  try{pending=await compress(f);$('#prev').src=pending;$('#sheetMsg').textContent=''}
+  catch{pending=null;$('#sheetMsg').textContent="Cette image n'a pas pu être lue. Essaie une autre photo."}
+};
+async function compress(f){
+  const url=URL.createObjectURL(f);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+    let max=1080,q=.8,out='';
+    for(let k=0;k<8;k++){
+      const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+      const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      out=c.toDataURL('image/jpeg',q);if(out.length<400000)break;max*=.82;q=Math.max(.5,q-.06);
+    }
+    return out;
+  }finally{URL.revokeObjectURL(url)}
+}
+$('#cancel').onclick=()=>{$('#sheet').hidden=true;pending=null};
+$('#publish').onclick=async()=>{
+  if(!pending||!me)return;
+  const b=$('#publish');b.disabled=true;$('#sheetMsg').textContent='Envoi…';
+  const id=today+'_'+me;
+  try{
+    await setDoc(doc(db,'photos',id),{uid:me,img:pending});
+    await setDoc(doc(db,'posts',id),{uid:me,date:today,at:Date.now(),cap:$('#capIn').value.trim().slice(0,140)});
+    photos.set(id,pending);$('#sheet').hidden=true;pending=null;
+  }catch(e){$('#sheetMsg').textContent=e?.code==='permission-denied'?"Accès refusé par les règles Firestore.":"L'envoi a échoué, réessaie."}
+  b.disabled=false;
+};
+
+/* ---------- interactions ---------- */
+$('#feed').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b||!me)return;
+  const a=b.dataset.act,p=b.dataset.p;
+  if(a==='snap')return snap();
+  if(a==='react'){
+    const ref=doc(db,'reacts',p+'__'+me),cur=reacts.find(r=>r.post===p&&r.uid===me);
+    b.disabled=true;
+    try{cur&&cur.e===b.dataset.e?await deleteDoc(ref):await setDoc(ref,{post:p,uid:me,e:b.dataset.e})}catch{say("La réaction n'a pas été enregistrée.")}
+    b.disabled=false;
+  }
+  if(a==='del'){
+    if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Confirmer la suppression';return}
+    try{
+      await deleteDoc(doc(db,'posts',p));await deleteDoc(doc(db,'photos',p));photos.delete(p);
+      for(const r of reacts.filter(r=>r.post===p))await deleteDoc(doc(db,'reacts',r.id));
+      for(const c of comments.filter(c=>c.post===p))await deleteDoc(doc(db,'comments',c.id));
+    }catch{say('La suppression a échoué.')}
+  }
+});
+$('#feed').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,i=f.querySelector('input'),t=i.value.trim();
+  if(!t||!me)return;i.value='';
+  try{await addDoc(collection(db,'comments'),{post:f.dataset.p,uid:me,text:t.slice(0,300),at:Date.now()})}catch{i.value=t;say("Le commentaire n'a pas été envoyé.")}
+});
+
+/* ---------- notifications ---------- */
+let messaging=null,swReg=null;
+async function setupNotifs(){
+  const box=$('#notif');
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const ok=('serviceWorker' in navigator)&&('Notification' in window)&&await isSupported().catch(()=>false);
+  if(ios&&!standalone){
+    box.hidden=false;
+    box.innerHTML=`<p><b>Pour recevoir la notif sur iPhone :</b></p><p>1. Ouvre cette page dans Safari.<br>2. Touche le bouton Partager, puis « Sur l'écran d'accueil ».<br>3. Ouvre l'appli depuis sa nouvelle icône et reconnecte-toi.</p>`;
+    return;
+  }
+  if(!ok){box.hidden=false;box.innerHTML='<p>Ce navigateur ne gère pas les notifications. Essaie Chrome sur Android ou Safari sur iPhone.</p>';return}
+  try{
+    swReg=await navigator.serviceWorker.register('./sw.js',{scope:'./'});
+    messaging=getMessaging(app);
+    onMessage(messaging,()=>{header()});
+  }catch{box.hidden=false;box.innerHTML='<p>Impossible de préparer les notifications sur cet appareil.</p>';return}
+  if(Notification.permission==='granted'){saveToken(true);box.hidden=true;return}
+  box.hidden=false;
+  if(Notification.permission==='denied'){box.innerHTML='<p>Les notifications sont bloquées. Autorise-les dans les réglages de ton téléphone pour cette appli.</p>';return}
+  box.innerHTML='<p>Active les notifications pour être prévenu à l\'heure surprise.</p><button class="go" id="notifBtn">Activer les notifications</button>';
+  $('#notifBtn').onclick=async()=>{
+    const p=await Notification.requestPermission();
+    if(p!=='granted'){box.innerHTML='<p>Notifications refusées. Tu peux les autoriser plus tard dans les réglages.</p>';return}
+    box.innerHTML='<p>Activation…</p>';
+    const r=await saveToken(false);
+    box.innerHTML=r?'<p>Notifications activées. Tu seras prévenu à l\'instant du jour.</p>':'<p>L\'activation a échoué. Vérifie la clé VAPID dans config.js puis réessaie.</p>';
+    if(r)setTimeout(()=>box.hidden=true,5000);
+  };
+}
+async function saveToken(quiet){
+  try{
+    await navigator.serviceWorker.ready;
+    const t=await getToken(messaging,{vapidKey:self.VAPID_KEY,serviceWorkerRegistration:swReg});
+    if(!t)return false;
+    let old=null;try{old=localStorage.getItem('instantsToken')}catch{}
+    if(old!==t||!quiet){
+      await setDoc(doc(db,'tokens',t),{uid:me,at:Date.now()});
+      if(old&&old!==t)deleteDoc(doc(db,'tokens',old)).catch(()=>{});
+      try{localStorage.setItem('instantsToken',t)}catch{}
+    }
+    return true;
+  }catch(e){console.warn(e);return false}
+}
+</script>
+</body>
+</html>
